@@ -30,3 +30,15 @@ jobs:
 
       - name: Publish
         run: yarn publish-packages ${{ github.ref_name }}
+
+  # Shows the docs of this release on ez-kits.org. Tags with an npm dist-tag, such as v3.0.0-beta.1@next, wait.
+  docs:
+    needs: publish
+    if: ${{ !github.event.release.prerelease && !contains(github.ref_name, '@') }}
+    permissions:
+      contents: write
+    uses: Ez-Kits/ez-kits/.github/workflows/publish-library-docs.yml@main
+    with:
+      branch: docs/0
+    secrets:
+      deploy-hook: ${{ secrets.EZ_KITS_DEPLOY_HOOK }}
