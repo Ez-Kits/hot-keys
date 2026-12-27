@@ -1,0 +1,47 @@
+name: Docs
+
+on:
+  # Checks that the docs are complete, and that their live demos work with the code here.
+  pull_request:
+  # Publishes the docs to ez-kits.org without a release. A release does it by itself.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pack:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - run: yarn build
+      - run: |
+          mkdir packed
+          for package in packages/*/; do npm pack "./$package" --pack-destination packed; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: packed
+
+  check:
+    needs: pack
+    uses: Ez-Kits/ez-kits/.github/workflows/check-library-docs.yml@main
+    with:
+      library: hot-keys
+      packages: packages
+
+  publish:
+    if: github.event_name == 'workflow_dispatch'
+    permissions:
+      contents: write
+    uses: Ez-Kits/ez-kits/.github/workflows/publish-library-docs.yml@main
+    with:
+      branch: docs/0
+    secrets:
+      deploy-hook: ${{ secrets.EZ_KITS_DEPLOY_HOOK }}

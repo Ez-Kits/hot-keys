@@ -1,0 +1,103 @@
+{
+  "name": "Hot Keys",
+  "description": "Shortcuts, key sequences and scopes in about 3 kB.",
+  "home": {
+    "headline": "Keyboard shortcuts for React, Vue and Solid",
+    "highlights": [
+      {
+        "title": "Events",
+        "text": "Hear when a hot key runs, and why one did not.",
+        "page": "guides/events"
+      },
+      {
+        "title": "Several keys, one action",
+        "text": "Write ctrl+s, cmd+s once, and it works on Windows and Mac.",
+        "page": "guides/global"
+      },
+      {
+        "title": "An off switch",
+        "text": "Turn off one hot key, or all of them, while something else has the floor.",
+        "page": "guides/options"
+      },
+      {
+        "title": "Strict or relaxed",
+        "text": "Keep ctrl+k and ctrl_k apart, or let both run the same action.",
+        "page": "guides/options"
+      },
+      {
+        "title": "Shortcuts from any component",
+        "text": "A component can add hot keys to a scope that belongs to another one.",
+        "page": "guides/scopes"
+      },
+      {
+        "title": "Active on focus or hover",
+        "text": "Choose what makes a part of your app the active one.",
+        "page": "guides/scopes"
+      }
+    ]
+  },
+  "status": "0.5 alpha",
+  "package": "@ez-kits/hot-keys-{framework}",
+  "repository": "https://github.com/Ez-Kits/hot-keys",
+  "frameworks": [
+    "react",
+    "vue",
+    "solid"
+  ],
+  "sidebar": [
+    {
+      "title": "Get started",
+      "pages": [
+        "getting-started/introduction",
+        "getting-started/installation",
+        "getting-started/concepts"
+      ]
+    },
+    {
+      "title": "Guides",
+      "pages": [
+        "guides/global",
+        "guides/scopes",
+        "guides/sequences",
+        "guides/options",
+        "guides/events"
+      ]
+    },
+    {
+      "title": "API",
+      "pages": [
+        "api/hot-keys-manager",
+        "api/hot-keys-plugin",
+        "api/use-global-hot-keys",
+        "api/use-hot-keys",
+        "api/use-hot-keys-scope",
+        "api/use-activate-hot-key-scope",
+        "api/use-hot-keys-manager-context",
+        "api/use-inject-hot-keys-manager"
+      ]
+    }
+  ],
+  "redirects": {
+    "getting-started/introduction": "getting-started/introduction",
+    "getting-started/installation": "getting-started/installation",
+    "getting-started/concepts": "getting-started/concepts",
+    "usage/register-global-hot-keys": "guides/global",
+    "usage/register-scoped-hot-keys": "guides/scopes",
+    "usage/activate-hot-key-scope": "guides/scopes",
+    "usage/register-sequence-hot-keys": "guides/sequences",
+    "usage/advanced-usage": "guides/options",
+    "usage/listen-events": "guides/events",
+    "example": "guides/sequences",
+    "components/hotkeys-manager": "api/hot-keys-manager",
+    "hooks/use-hotkeys-manager-context": "api/use-hot-keys-manager-context",
+    "composables/use-inject-hotkeys-manager": "api/use-inject-hot-keys-manager",
+    "hooks/use-hotkeys": "api/use-hot-keys",
+    "hooks/use-hotkeys-scope": "api/use-hot-keys-scope",
+    "hooks/use-activate-hotkeys-scope": "api/use-activate-hot-key-scope",
+    "hooks/use-global-hotkeys": "api/use-global-hot-keys",
+    "composables/use-hotkeys": "api/use-hot-keys",
+    "composables/use-hotkeys-scope": "api/use-hot-keys-scope",
+    "composables/use-activate-hotkeys-scope": "api/use-activate-hot-key-scope",
+    "composables/use-global-hotkeys": "api/use-global-hot-keys"
+  }
+}
